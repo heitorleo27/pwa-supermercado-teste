@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/pwa-supermercado-teste/service-worker.js', { scope: '/pwa-supermercado-teste/' })})}

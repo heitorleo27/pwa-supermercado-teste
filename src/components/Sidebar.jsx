@@ -1,29 +1,34 @@
-import React from 'react';
-import './Sidebar.css';
-import { useNavigate } from 'react-router-dom';
-import { FiHome, FiPlus, FiUsers, FiSettings, FiLogOut, FiRefreshCw } from 'react-icons/fi';
+import React from "react";
+import "./Sidebar.css";
 
-export default function Sidebar({ user, onLogout, onChangeStore }) {
-  const navigate = useNavigate();
-
+export default function Sidebar({ open, onClose, user, onLogout, onChangeStore }) {
   return (
-    <aside className="sidebar">
-      <div className="sidebar-header">
-        <h2 className="logo">ShelfScan</h2>
-        <p className="user-email">{user?.email || 'Usuário'}</p>
-      </div>
+    <>
+      {/* BACKDROP */}
+      {open && <div className="sidebar-backdrop" onClick={onClose} />}
 
-      <nav className="sidebar-nav">
-        <button onClick={() => navigate('/home')} className="nav-btn"><FiHome /> Início</button>
-        <button onClick={() => navigate('/add-product')} className="nav-btn"><FiPlus /> Adicionar Produto</button>
-        <button onClick={() => navigate('/add-member')} className="nav-btn"><FiUsers /> Colaboradores</button>
-        <button onClick={() => navigate('/settings')} className="nav-btn"><FiSettings /> Configurações</button>
-      </nav>
+      {/* SIDEBAR */}
+      <aside className={`sidebar ${open ? "sidebar-open" : ""}`}>
+        <div className="sidebar-header">
+          <h2>Menu</h2>
+          <button className="close-btn" onClick={onClose}>×</button>
+        </div>
 
-      <div className="sidebar-footer">
-        <button onClick={onChangeStore} className="footer-btn"><FiRefreshCw /> Trocar Loja</button>
-        <button onClick={onLogout} className="footer-btn logout"><FiLogOut /> Sair</button>
-      </div>
-    </aside>
+        <div className="sidebar-user">
+          <p className="user-name">{user?.nome || "Usuário"}</p>
+          <p className="user-email">{user?.email}</p>
+        </div>
+
+        <nav className="sidebar-nav">
+          <button className="nav-item" onClick={onChangeStore}>
+            Trocar Loja
+          </button>
+
+          <button className="nav-item" onClick={onLogout}>
+            Sair
+          </button>
+        </nav>
+      </aside>
+    </>
   );
 }
